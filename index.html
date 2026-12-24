@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My AI Assistant</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101014;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 95%;
+    max-width: 600px;
+    height: 85vh;
+    background: #1c1c24;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+header {
+    background: #252532;
+    padding: 22px;
+    text-align: center;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+#chat {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.message {
+    padding: 13px;
+    margin: 12px 0;
+    border-radius: 12px;
+    max-width: 85%;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    background: #5145cd;
+    margin-left: auto;
+}
+
+.bot {
+    background: #30303c;
+    margin-right: auto;
+}
+
+.input-area {
+    display: flex;
+    padding: 15px;
+    gap: 10px;
+    background: #252532;
+}
+
+input {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    background: #3a3a48;
+    color: white;
+    font-size: 15px;
+}
+
+button {
+    padding: 13px 20px;
+    background: #5145cd;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <header>✨ My AI Assistant</header>
+
+    <div id="chat">
+        <div class="message bot">
+            Hello! Welcome to My AI Assistant.
+            How can I help you today?
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="message"
+        placeholder="Type your message..."
+        onkeydown="if(event.key==='Enter') sendMessage()">
+
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+function sendMessage() {
+    let input = document.getElementById("message");
+    let chat = document.getElementById("chat");
+    let text = input.value.trim();
+
+    if (text === "") return;
+
+    let userMessage = document.createElement("div");
+    userMessage.className = "message user";
+    userMessage.textContent = text;
+    chat.appendChild(userMessage);
+
+    input.value = "";
+
+    let botMessage = document.createElement("div");
+    botMessage.className = "message bot";
+    botMessage.textContent =
+        "Thanks for your message! Connect an AI API to get intelligent answers.";
+
+    chat.appendChild(botMessage);
+    chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
